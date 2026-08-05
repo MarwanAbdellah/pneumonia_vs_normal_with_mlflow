@@ -1,89 +1,110 @@
-# 🩺 Pneumonia vs. Normal Classifier with MLflow
+# 🩺 Pneumonia vs. Normal Classifier - Chest X-Ray Detection with MLflow
 
-A PyTorch-based deep learning project for classifying chest X-ray images into **Pneumonia** or **Normal**, integrated with **MLflow** for experiment tracking and checkpointing.
+[![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-orange.svg)](https://pytorch.org/)
+[![torchvision](https://img.shields.io/badge/torchvision-Transfer%20Learning-red.svg)](https://pytorch.org/vision/)
+[![MLflow](https://img.shields.io/badge/MLflow-Experiment%20Tracking-0194E2.svg)](https://mlflow.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Pneumonia vs. Normal Classifier** is a PyTorch-based deep learning project that classifies grayscale chest X-ray images into **Pneumonia** or **Normal**. It fine-tunes transfer-learning architectures including CheXNet (DenseNet121), DenseNet201, and AlexNet, while logging parameters, metrics, and model checkpoints with MLflow.
 
 ---
 
-## 🧠 Overview
+## ✨ Key Features
 
-This project trains and evaluates a **DenseNet121 (CheXNet variant)** model to detect pneumonia from grayscale chest X-ray images. It logs parameters, metrics, and model checkpoints using MLflow.
+### 🎯 1. Binary Chest X-Ray Classification
+- Classifies grayscale X-ray images into **Pneumonia** and **Normal** classes.
+- Dataset map is built from `NORMAL`, `PNEUMONIA`, `train`, `test`, and `val` folders.
+
+### ⚡ 2. Transfer Learning Architectures
+- Fine-tunes **CheXNet (DenseNet121)**, **DenseNet201**, and **AlexNet** pretrained on ImageNet.
+- The first convolution is modified to accept single-channel grayscale input and the classifier head is replaced for 2-class output.
+
+### 🔍 3. Data Preprocessing Pipeline
+- Resizes images to a constant 256×256 and center-crops to 224×224.
+- Applies augmentation (random rotation, color jitter) and `RandomOverSampler` to balance classes.
+- Label-encodes class labels and saves the encoder with `joblib`.
+
+### 📊 4. MLflow Experiment Tracking
+- Logs static parameters (epochs, learning rate) and per-epoch metrics including loss and F1 score.
+- Supports model checkpoints via `mlflow.pytorch` inside each training run.
+
+### 🧪 5. Early Stopping & Checkpoints
+- Custom `EarlyStopping` monitors validation loss with configurable patience and minimum delta.
+- Trained weights are saved as `.pth` state dicts per architecture.
 
 ---
 
-## 📁 Project Structure
+## 🏗️ System Architecture
 
+```mermaid
+graph TD
+    A[Chest X-Ray Images] --> B[Data_Resizing Notebook]
+    B --> C[Augmentation & RandomOverSampler]
+    C --> D[label_encoder Notebook]
+    D --> E[Loading_data Notebook]
+    E --> F[DataLoaders]
+    F --> G[Transfer Learning Model]
+    G --> H[MLflow Tracking]
+    H --> I[Early Stopping]
+    I --> J[Evaluation & Checkpoint Saving]
 ```
-pneumonia_vs_normal_with_mlflow/
-├── Notebooks/
-│   ├── Preprocessing/
-│       ├── Data_Resizing.ipynb
-│       ├── label_encoder.ipynb
-│   ├── train/
-│       ├── alex_net.ipynb
-│       ├── chex_net.ipynb
-│       ├── dense_net.ipynb
-│       ├── Loading_data.ipynb   
-├── models/
-├── train_preprocessed.csv
-├── README.md
-├── .gitignore
-└── requirements.txt
-```
 
 ---
 
-## 🧪 Key Features
+## 🛠️ Technology Stack
 
-- ✅ Binary image classification (Normal vs. Pneumonia)
-- 🧠 DenseNet121, DenseNet201 and Alexnet architectures with grayscale input
-- 🧼 Data preprocessing and stratified splitting
-- 📈 MLflow logging for metrics, loss curves, and F1 scores
-- 🧠 Early stopping to prevent overfitting
-- 💾 Checkpoint saving and loading
+### Backend / Core
+- **Programming Language**: Python
+- **Deep Learning**: PyTorch, torchvision (DenseNet121, DenseNet201, AlexNet)
+
+### Data & Processing
+- **Image Processing**: PIL, OpenCV, torchvision transforms
+- **Class Balancing**: imbalanced-learn (RandomOverSampler)
+- **Encoding**: scikit-learn (LabelEncoder, joblib)
+
+### Experimentation & Tracking
+- **Experiment Tracking**: MLflow
+
+### Visualization & Metrics
+- **Libraries**: matplotlib, seaborn, scikit-learn (confusion matrix, classification report, F1)
 
 ---
 
-## 🛠 Installation
+## 🚀 Getting Started
 
-### 1. Clone the Repository
+### Prerequisites
+- **Python**: 3.x
+- **CUDA GPU**: Recommended for faster training
 
-```
+### 1. Repository Setup
+```bash
 git clone https://github.com/MarwanAbdellah/pneumonia_vs_normal_with_mlflow.git
 cd pneumonia_vs_normal_with_mlflow
 ```
 
-### 2. Create and Activate a Virtual Environment
-
-```
+### 2. Install Dependencies
+```bash
 python -m venv venv
 ```
 
-- **Windows**: `venv\Scripts\activate`  
+- **Windows**: `venv\Scripts\activate`
 - **macOS/Linux**: `source venv/bin/activate`
 
-### 3. Install Requirements
-
-```
+```bash
 pip install -r requirements.txt
 ```
 
----
+### 3. Train the Models
+Run the notebooks interactively in the following order:
 
-## 🚀 Training the Model
+1. `notebooks/Preprocessing/Data_Resizing.ipynb`
+2. `notebooks/Preprocessing/label_encoder.ipynb`
+3. `notebooks/Training/Loading_data.ipynb`
+4. `notebooks/Training/chex_net.ipynb` (or `dense_net.ipynb` / `alex_net.ipynb`)
 
-```
-python train.py
-```
-
-You can also use the provided Jupyter Notebooks for an interactive experience.
-
----
-
-## 📊 MLflow Tracking
-
-To start the MLflow UI:
-
-```
+### 4. View MLflow Tracking
+```bash
 mlflow ui
 ```
 
@@ -91,56 +112,43 @@ Then open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
 ---
 
-## 🧪 Data Format
+## 🧪 Testing & Verification
 
-Make sure your CSVs include the following format:
+There are no automated tests in this repository. To verify the pipeline:
 
-```
-img_path,clas,split
-images/normal1.jpg,NORMAL,train
-images/pneumonia1.jpg,PNEUMONIA,train
-...
+- Confirm the CSV data map follows the expected format: `img_path,clas,split`.
+- After each training run, check that the MLflow UI shows logged parameters and metrics (loss, F1 score).
+- Review the classification report and confusion matrix produced in the evaluation step of each training notebook.
+
+---
+
+## 📁 Project Structure
+
+```text
+pneumonia_vs_normal_with_mlflow/
+├── notebooks/
+│   ├── Preprocessing/
+│   │   ├── Data_Resizing.ipynb        # Data map, augmentation & resizing to 224x224
+│   │   └── label_encoder.ipynb        # Label encoding of classes
+│   └── Training/
+│       ├── Loading_data.ipynb         # Custom dataset & DataLoaders
+│       ├── chex_net.ipynb             # CheXNet (DenseNet121) training
+│       ├── dense_net.ipynb            # DenseNet201 training
+│       └── alex_net.ipynb             # AlexNet training
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 📦 Requirements
+## 👤 Author
 
-```
-torch
-torchvision
-mlflow
-pandas
-scikit-learn
-matplotlib
-tqdm
-opencv-python
-```
-
-Install via:
-
-```
-pip install -r requirements.txt
-```
+**Marwan Abdellah**
+- **GitHub**: [@MarwanAbdellah](https://github.com/MarwanAbdellah)
+- **LinkedIn**: [Marwan Abdellah](https://www.linkedin.com/in/marwan-abdellah/)
 
 ---
 
-## 📌 .gitignore Suggestions
+## 📄 License
 
-```
-__pycache__/
-.venv/
-.env
-*.pt
-*.safetensors
-results/checkpoint-*/
-mlruns/
-```
-
----
-
-## 📬 Contact
-
-**Marwan Abdellah**  
-📧 [marawan.abdellah0@gmail.com](mailto:marawan.abdellah0@gmail.com)  
-🔗 GitHub: [@MarwanAbdellah](https://github.com/MarwanAbdellah)
+Distributed under the MIT License. See `LICENSE` for more information.
