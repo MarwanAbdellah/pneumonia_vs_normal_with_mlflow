@@ -1,0 +1,63 @@
+2026/12/16 17:11:41 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:12:02 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:12:18 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:12:34 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:12:51 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:13:13 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:13:13 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:13:13 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:13:13 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+ep0 val_auroc=0.9967
+ep1 val_auroc=0.9988
+ep2 val_auroc=0.9985
+ep3 val_auroc=0.9987
+ep4 val_auroc=0.9992
+ep5 val_auroc=0.9987
+ep6 val_auroc=0.9996
+ep7 val_auroc=0.9991
+ep8 val_auroc=0.9982
+ep9 val_auroc=0.9992
+ep10 val_auroc=0.9985
+ep11 val_auroc=0.9992
+2026/12/16 17:14:26 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:14:26 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:14:26 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/16 17:14:26 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at F:\github\pneumonia_vs_normal_with_mlflow\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+{
+  "model": "alexnet",
+  "seed": 42,
+  "epochs_run": 12,
+  "minutes": 2.7,
+  "val_auroc": 0.9995729739988612,
+  "test_auroc": 0.9745123822046898,
+  "test_auroc_ci95": [
+    0.9635481534684933,
+    0.9841887137990825
+  ],
+  "at_0_5": {
+    "threshold": 0.5,
+    "accuracy": 0.9086538461538461,
+    "recall_pneumonia": 0.9051282051282051,
+    "specificity": 0.9145299145299145,
+    "precision": 0.9463806970509383,
+    "f1": 0.9252948885976409,
+    "mcc": 0.8092481234487922,
+    "tn": 214,
+    "fp": 20,
+    "fn": 37,
+    "tp": 353
+  },
+  "at_val_threshold": {
+    "threshold": 0.05325542762875557,
+    "accuracy": 0.8701923076923077,
+    "recall_pneumonia": 0.9948717948717949,
+    "specificity": 0.6623931623931624,
+    "precision": 0.8308351177730193,
+    "f1": 0.9054842473745625,
+    "mcc": 0.733284396516068,
+    "tn": 155,
+    "fp": 79,
+    "fn": 2,
+    "tp": 388
+  }
+}

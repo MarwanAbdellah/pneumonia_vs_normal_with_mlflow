@@ -38,3 +38,7 @@ pdm.*
 # pyproject.toml
 pyproject.toml
 
+
+mlflow.db
+.env
+!results/*.npy
