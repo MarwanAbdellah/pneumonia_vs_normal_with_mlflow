@@ -156,6 +156,20 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ## Clean benchmark (December 2026)
 
+### Pipeline
+
+```mermaid
+flowchart LR
+  A[Kaggle chest X-rays<br/>resized originals, no _aug files] --> B[make_splits.py<br/>official test kept as is]
+  B --> C[train / val<br/>patient-grouped, stratified<br/>no oversampling copies]
+  B --> D[test: 234 normal / 390 pneumonia]
+  C --> E[benchmark.py<br/>AlexNet / DenseNet121 / EfficientNet / ResNet50<br/>x 3 seeds]
+  E -->|early stop on val AUROC| F[score test once<br/>AUROC + CI, recall, specificity]
+  D --> F
+```
+
+The legacy `train/` folder also contained copies of every test image; that is the leak this pipeline removes.
+
 One patient-grouped split (train/val from the official train+val pool, 264 patients that also occur in the official test removed from train), the official 624-image test set, identical recipe for every backbone (ImageNet weights, AdamW 1e-4, class-weighted loss, light augmentation, early stop on val AUROC), 3 seeds, threshold 0.5. The legacy `train/` folder contained copies of all test images (`reports/split_audit.md`), so earlier numbers are not trustworthy.
 
 | Model | Test AUROC | Accuracy | Pneumonia recall | Specificity | F1 |
