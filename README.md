@@ -179,4 +179,12 @@ One patient-grouped split (train/val from the official train+val pool, 264 patie
 | efficientnet | 0.981 ± 0.002 | 0.928 ± 0.009 | 0.980 ± 0.004 | 0.842 ± 0.024 | 0.945 ± 0.006 |
 | resnet | 0.983 ± 0.003 | 0.933 ± 0.011 | 0.974 ± 0.013 | 0.865 ± 0.050 | 0.948 ± 0.007 |
 
+### Figures
+
+![Confusion matrices](figures/pneumonia_confusion.png)
+![ROC](figures/pneumonia_roc.png)
+![Grad-CAM](figures/pneumonia_gradcam.png)
+
+Grad-CAM (DenseNet121, seed 42): correct pneumonia cases light up the lung fields; some normal images also fire on image borders or annotation corners, so the model is not purely looking at the lungs. Regenerate with `uv run python scripts/make_figures.py` (needs the trained checkpoints from `benchmark.py`).
+
 Mean ± std over seeds 42/43/44. All four are statistically close; specificity (normal X-rays flagged as pneumonia, 7-20%) is the weak spot, partly the known train/test shift of this dataset. Reproduce: `uv sync`, `uv run python scripts/make_splits.py`, `uv run python benchmark.py --model densenet121 --seed 42`. Images are the 224px center-crops rebuilt from the original files (full originals are re-downloadable with a Kaggle token).
