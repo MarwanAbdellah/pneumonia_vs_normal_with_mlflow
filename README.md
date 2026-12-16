@@ -152,3 +152,39 @@ pneumonia_vs_normal_with_mlflow/
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
+
+
+## Clean benchmark (December 2026)
+
+### Pipeline
+
+```mermaid
+flowchart LR
+  A[Kaggle chest X-rays<br/>resized originals, no _aug files] --> B[make_splits.py<br/>official test kept as is]
+  B --> C[train / val<br/>patient-grouped, stratified<br/>no oversampling copies]
+  B --> D[test: 234 normal / 390 pneumonia]
+  C --> E[benchmark.py<br/>AlexNet / DenseNet121 / EfficientNet / ResNet50<br/>x 3 seeds]
+  E -->|early stop on val AUROC| F[score test once<br/>AUROC + CI, recall, specificity]
+  D --> F
+```
+
+The legacy `train/` folder also contained copies of every test image; that is the leak this pipeline removes.
+
+One patient-grouped split (train/val from the official train+val pool, 264 patients that also occur in the official test removed from train), the official 624-image test set, identical recipe for every backbone (ImageNet weights, AdamW 1e-4, class-weighted loss, light augmentation, early stop on val AUROC), 3 seeds, threshold 0.5. The legacy `train/` folder contained copies of all test images (`reports/split_audit.md`), so earlier numbers are not trustworthy.
+
+| Model | Test AUROC | Accuracy | Pneumonia recall | Specificity | F1 |
+|---|---|---|---|---|---|
+| alexnet | 0.981 ± 0.004 | 0.923 ± 0.010 | 0.958 ± 0.038 | 0.863 ± 0.037 | 0.939 ± 0.010 |
+| densenet121 | 0.984 ± 0.004 | 0.931 ± 0.007 | 0.986 ± 0.008 | 0.838 ± 0.030 | 0.947 ± 0.004 |
+| efficientnet | 0.981 ± 0.002 | 0.928 ± 0.009 | 0.980 ± 0.004 | 0.842 ± 0.024 | 0.945 ± 0.006 |
+| resnet | 0.983 ± 0.003 | 0.933 ± 0.011 | 0.974 ± 0.013 | 0.865 ± 0.050 | 0.948 ± 0.007 |
+
+### Figures
+
+![Confusion matrices](figures/pneumonia_confusion.png)
+![ROC](figures/pneumonia_roc.png)
+![Grad-CAM](figures/pneumonia_gradcam.png)
+
+Grad-CAM (DenseNet121, seed 42): correct pneumonia cases light up the lung fields; some normal images also fire on image borders or annotation corners, so the model is not purely looking at the lungs. Regenerate with `uv run python scripts/make_figures.py` (needs the trained checkpoints from `benchmark.py`).
+
+Mean ± std over seeds 42/43/44. All four are statistically close; specificity (normal X-rays flagged as pneumonia, 7-20%) is the weak spot, partly the known train/test shift of this dataset. Reproduce: `uv sync`, `uv run python scripts/make_splits.py`, `uv run python benchmark.py --model densenet121 --seed 42`. Images are the 224px center-crops rebuilt from the original files (full originals are re-downloadable with a Kaggle token).
